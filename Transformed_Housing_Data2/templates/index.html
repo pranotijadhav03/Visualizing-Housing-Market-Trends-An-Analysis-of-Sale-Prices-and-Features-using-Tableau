@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Data Portfolio - Housing Market Trends</title>
+
+  <!-- Favicon -->
+  <link href="{{ url_for('static', filename='img/favicon.png') }}" rel="icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Questrial&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/aos/aos.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent-color: #e87532;
+    }
+    .viz-container {
+      width: 100%;
+      background: #fff;
+      overflow: hidden;
+    }
+    #storyViz {
+      height: 991px;
+    }
+    #dashboardViz {
+      height: 850px;
+    }
+    @media (max-width: 768px) {
+      #storyViz { height: 600px; }
+      #dashboardViz { height: 1200px; }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">Housing Analysis</h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#story" class="active">The Story</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Story Section -->
+    <section id="story" class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>The Story</h2>
+        <p>Visualizing Housing Market Trends Narrative</p>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row">
+          <div class="col-lg-12">
+            <div id="storyViz" class="shadow-sm rounded viz-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Comprehensive Data Analysis</h2>
+      </div>
+      <div class="container" data-aos="zoom-out" data-aos-delay="100">
+        <div class="shadow-sm bg-white rounded p-3">
+          <div id="dashboardViz" class="viz-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About Me</h2>
+      </div>
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6" data-aos="fade-right">
+            <img src="{{ url_for('static', filename='img/profile-img.jpg') }}" class="img-fluid rounded-4 shadow" alt="Profile Image">
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="content ps-0 ps-lg-5">
+              <h3>Data Analyst & Real Estate Strategist</h3>
+              <p>Specializing in market trend analysis and translating complex housing data into actionable insights through visual storytelling.</p>
+              <div class="mt-4">
+                <a href="#contact" class="btn btn-primary rounded-pill px-4" style="background-color: var(--accent-color); border: none;">Work With Me</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+      </div>
+      <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 text-center">
+            <div class="info-item p-4 bg-white rounded shadow-sm">
+              <i class="bi bi-envelope fs-3" style="color: var(--accent-color);"></i>
+              <h4 class="mt-2">Email:</h4>
+              <p>your-email@example.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer mt-5">
+    <div class="container text-center">
+      <p>© Copyright <strong>MyPortfolio</strong> All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/aos/aos.js') }}"></script>
+  
+  <!-- Tableau JS API -->
+  <script type="text/javascript" src="https://public.tableau.com/javascripts/api/tableau-2.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      "use strict";
+
+      // 1. Initialize AOS
+      AOS.init({ duration: 800, once: true });
+
+      // 2. Mobile Nav Toggle
+      const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.addEventListener('click', () => {
+          document.querySelector('body').classList.toggle('mobile-nav-active');
+          mobileNavToggleBtn.classList.toggle('bi-list');
+          mobileNavToggleBtn.classList.toggle('bi-x');
+        });
+      }
+
+      // 3. Tableau Visualizations
+      function initTableau() {
+        const storyContainer = document.getElementById("storyViz");
+        const dashContainer = document.getElementById("dashboardViz");
+
+        // URLs extracted from your provided embed code
+        const storyUrl = "https://public.tableau.com/views/VisualizingHousingMarketTrendsStory_17729708803040/Story1";
+        const dashUrl = "https://public.tableau.com/views/VisualizingHousingMarketTrendsDashboard_17729707113890/Dashboard1";
+
+        const options = {
+          hideTabs: true,
+          hideToolbar: false,
+          width: "100%",
+          height: "100%",
+          onFirstInteractive: function () {
+            console.log("Viz has finished loading.");
+          }
+        };
+
+        try {
+          new tableau.Viz(storyContainer, storyUrl, options);
+          new tableau.Viz(dashContainer, dashUrl, options);
+        } catch (e) {
+          console.error("Tableau initialization failed:", e);
+        }
+      }
+
+      // Initialize on load
+      initTableau();
+    });
+  </script>
+
+</body>
+</html>
